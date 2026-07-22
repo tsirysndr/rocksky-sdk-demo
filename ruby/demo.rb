@@ -36,11 +36,13 @@ mm = Rocksky.match_song("Chaser", "Calibro 35")
 puts "\nmatch \"Chaser\" / Calibro 35 -> #{mm["album"]} · #{mm["duration"]}ms · mbId #{mm["mbId"]}"
 
 # An actor: profile, loved songs, and social graph — all via get / named reads.
+# Totals come from stats; getActorLovedSongs returns a page (here, a 3-item sample).
 profile = Rocksky.profile(ACTOR)
+stats = Rocksky.get("app.rocksky.stats.getStats", { did: ACTOR })
 loved = Rocksky.get("app.rocksky.actor.getActorLovedSongs", { did: ACTOR, limit: 3 })["tracks"]
 follows = Rocksky.get("app.rocksky.graph.getFollows", { actor: ACTOR, limit: 100 })["follows"]
 puts "\nactor: #{profile["handle"] || ACTOR}"
-puts "  loved songs: #{loved.length}"
+puts "  loved songs: #{stats["lovedTracks"]} (showing #{loved.length})"
 puts "  follows: #{follows.length}"
 
 # Identity hash — identical across every Rocksky SDK.

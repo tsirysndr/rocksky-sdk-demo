@@ -38,11 +38,15 @@ fun main() {
     // An actor: profile, loved songs, and social graph.
     val profile = av.profile(ACTOR)
     println("\nactor: ${profile.handle ?: ACTOR}")
-    println("  loved songs: ${av.lovedSongs(ACTOR, 3u, 0u).size}")
+
+    // Totals come from stats; lovedSongs returns a page (here, a 3-item sample).
+    val stats = av.get("app.rocksky.stats.getStats", mapOf("did" to ACTOR))
+    val lovedTotal = Regex("\"lovedTracks\":(\\d+)").find(stats)?.groupValues?.get(1) ?: "?"
+    val loved = av.lovedSongs(ACTOR, 3u, 0u)
+    println("  loved songs: $lovedTotal (showing ${loved.size})")
     println("  follows: ${av.follows(ACTOR, 100u, null).size} · followers: ${av.followers(ACTOR, 100u, null).size}")
 
     // Universal escape hatch — any read query by nsid returns raw JSON (a string).
-    val stats = av.get("app.rocksky.stats.getStats", mapOf("did" to ACTOR))
     println("\nget() escape hatch — stats json: ${stats.take(60)}…")
 
     // Identity hash — identical across every Rocksky SDK.
