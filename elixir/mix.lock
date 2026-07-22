@@ -1,0 +1,4 @@
+%{
+  "rocksky_erl": {:hex, :rocksky_erl, "0.1.0", "8b3f71da2a17b40bae1e93c83a6dfe404d29dc4100dfda05705bf5f54d9c6f01", [:rebar3], [], "hexpm", "970135f16bed26d03d70e54d1da537de8bc3caecdb3774f7ba5fd34854ac9c43"},
+  "rocksky_ex": {:hex, :rocksky_ex, "0.4.0", "47603a428f577f6e989a9154d3e1348e9d1e277860a58ab7e4830d8acdd54934", [:mix], [{:rocksky_erl, "~> 0.1", [hex: :rocksky_erl, repo: "hexpm", optional: false]}], "hexpm", "000d5f0ef741e7891e3f2f19b713623b93ddcbae0818e1db7e56b6a5e13cf8f3"},
+}

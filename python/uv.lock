@@ -1,0 +1,23 @@
+version = 1
+revision = 3
+requires-python = ">=3.10"
+
+[[package]]
+name = "rocksky"
+version = "0.4.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/84/12/d6c31fb645304be5fca482483c321cbdf78cf4e292d91c5c05e8e572a64c/rocksky-0.4.2.tar.gz", hash = "sha256:c2bb942673e84b1f5f038b8f737f963420c06b5d68cac49713a332e256dc58c8", size = 61174, upload-time = "2026-07-22T13:12:02.787Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/15/c2/da48cd444b74c7b72b81141cfc7ac9de481c43b518eb84aeb51e9c20e9c6/rocksky-0.4.2-py3-none-any.whl", hash = "sha256:9cc5ce6202ce2981d7f22d196fee6d96062795dcfdf692202b01b3381a47e5a2", size = 21395, upload-time = "2026-07-22T13:12:01.345Z" },
+]
+
+[[package]]
+name = "rocksky-demo-py"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "rocksky" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "rocksky", specifier = ">=0.4.2" }]

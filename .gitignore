@@ -1,0 +1,14 @@
+# build outputs / deps
+target/
+node_modules/
+dist/
+.venv/
+_build/
+deps/
+build/
+.gradle/
+.cpcache/
+*.beam
+Gemfile.lock
+bun.lock
+go.sum

@@ -1,0 +1,8 @@
+[package]
+name = "rocksky-demo-rs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rocksky-sdk = "0.2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

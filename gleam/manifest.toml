@@ -1,0 +1,17 @@
+# Do not manually edit this file, it is managed by Gleam.
+#
+# This file locks the dependency versions used, to make your build
+# deterministic and to prevent unexpected versions from being included
+# in your application.
+#
+# You should check this file into your source control repository.
+
+packages = [
+  { name = "gleam_stdlib", version = "1.0.3", build_tools = ["gleam"], requirements = [], otp_app = "gleam_stdlib", source = "hex", outer_checksum = "1F543AFBA5D33DA493E6087F4E4C4F20D899411343512686C98A8ABB2963CF22" },
+  { name = "rocksky", version = "1.4.0", build_tools = ["gleam"], requirements = ["gleam_stdlib", "rocksky_erl"], otp_app = "rocksky", source = "hex", outer_checksum = "03706B5EFA237A9397BE573327533967CC1EA0F6A30D6919D1EAFFD2E8101FE7" },
+  { name = "rocksky_erl", version = "0.1.0", build_tools = ["rebar3"], requirements = [], otp_app = "rocksky_erl", source = "hex", outer_checksum = "970135F16BED26D03D70E54D1DA537DE8BC3CAECDB3774F7BA5FD34854AC9C43" },
+]
+
+[requirements]
+gleam_stdlib = { version = ">= 0.44.0 and < 2.0.0" }
+rocksky = { version = ">= 1.4.0 and < 2.0.0" }

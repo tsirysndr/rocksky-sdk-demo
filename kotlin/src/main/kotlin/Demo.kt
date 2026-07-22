@@ -1,0 +1,47 @@
+// Rocksky Kotlin SDK demo — a tour of the AppView read queries (no auth).
+import app.rocksky.AppView
+import app.rocksky.DateInterval
+import app.rocksky.songHash
+
+// A sample actor with plenty of history.
+const val ACTOR = "did:plc:7vdlgi2bflelz7mmuxoqjfcr"
+
+fun main() {
+    val av = AppView()
+
+    // Platform totals.
+    val s = av.globalStats()
+    println("global: ${s.scrobbles} scrobbles · ${s.users} users · ${s.tracks} tracks")
+
+    // Charts over a typed date window — this past week.
+    println("\ntop tracks this week:")
+    av.topTracksInterval(5u, 0u, DateInterval.LastDays(7u)).forEach {
+        println("  ${it.artist} — ${it.title}")
+    }
+
+    // Top artists, all-time.
+    println("\ntop artists (all-time):")
+    av.topArtists(5u, 0u).forEach { println("  ${it.name} · ${it.playCount ?: 0u} plays") }
+
+    // Catalog + drill down into one album's tracklist.
+    val albums = av.catalogAlbums(3u, 0u, null)
+    println("\nalbums:")
+    albums.forEach { println("  ${it.artist} — ${it.title}") }
+    albums.firstOrNull()?.uri?.let { uri ->
+        println("tracks on \"${albums[0].title}\":")
+        av.albumTracks(uri).forEach { println("  ${it.trackNumber ?: 0u}. ${it.title}") }
+    }
+
+    // An actor: profile, loved songs, and social graph.
+    val profile = av.profile(ACTOR)
+    println("\nactor: ${profile.handle ?: ACTOR}")
+    println("  loved songs: ${av.lovedSongs(ACTOR, 3u, 0u).size}")
+    println("  follows: ${av.follows(ACTOR, 100u, null).size} · followers: ${av.followers(ACTOR, 100u, null).size}")
+
+    // Universal escape hatch — any read query by nsid returns raw JSON (a string).
+    val stats = av.get("app.rocksky.stats.getStats", mapOf("did" to ACTOR))
+    println("\nget() escape hatch — stats json: ${stats.take(60)}…")
+
+    // Identity hash — identical across every Rocksky SDK.
+    println("\nsong hash: " + songHash("Chaser", "Calibro 35", "Jazzploitation"))
+}

@@ -1,0 +1,5 @@
+[project]
+name = "rocksky-demo-py"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["rocksky>=0.5.0"]

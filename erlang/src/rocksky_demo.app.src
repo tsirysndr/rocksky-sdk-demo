@@ -1,0 +1,3 @@
+{application, rocksky_demo,
+ [{description, "Rocksky Erlang SDK demo"}, {vsn, "0.1.0"}, {registered, []},
+  {applications, [kernel, stdlib, rocksky_erl]}, {modules, []}]}.
