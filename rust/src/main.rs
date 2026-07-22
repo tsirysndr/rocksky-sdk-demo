@@ -51,13 +51,16 @@ async fn main() -> rocksky_sdk::Result<()> {
     // An actor: profile, their loved songs, and their social graph.
     let profile = av.profile(ACTOR).await?;
     println!("\nactor: {}", profile.handle.as_deref().unwrap_or(ACTOR));
-    println!("  loved songs: {}", av.loved_songs(ACTOR, 3, 0).await?.len());
+
+    // Totals come from stats; loved_songs returns a page (here, a 3-item sample).
+    let stats = av.get("app.rocksky.stats.getStats", &[("did".into(), ACTOR.into())]).await?;
+    let loved = av.loved_songs(ACTOR, 3, 0).await?;
+    println!("  loved songs: {} (showing {})", stats["lovedTracks"], loved.len());
     println!("  follows: {} · followers: {}",
         av.follows(ACTOR, 100, None).await?.len(),
         av.followers(ACTOR, 100, None).await?.len());
 
     // Universal escape hatch — any read query by nsid returns raw JSON.
-    let stats = av.get("app.rocksky.stats.getStats", &[("did".into(), ACTOR.into())]).await?;
     println!("\nget() escape hatch — stats keys: {:?}",
         stats.as_object().map(|o| o.keys().cloned().collect::<Vec<_>>()));
 

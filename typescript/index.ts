@@ -40,13 +40,16 @@ console.log(`\nmatch "Chaser" / Calibro 35 -> ${mm.album} · ${mm.duration}ms ·
 // An actor: profile, loved songs, and social graph.
 const profile = await rk.profile(ACTOR);
 console.log(`\nactor: ${profile.handle ?? ACTOR}`);
-console.log(`  loved songs: ${(await rk.lovedSongs(ACTOR, 3, 0)).length}`);
+
+// Totals come from stats; lovedSongs returns a page (here, a 3-item sample).
+const stats = (await rk.get("app.rocksky.stats.getStats", { did: ACTOR })) as Record<string, unknown>;
+const loved = await rk.lovedSongs(ACTOR, 3, 0);
+console.log(`  loved songs: ${stats.lovedTracks} (showing ${loved.length})`);
 console.log(
   `  follows: ${(await rk.follows(ACTOR, 100)).length} · followers: ${(await rk.followers(ACTOR, 100)).length}`,
 );
 
 // Universal escape hatch — any read query by nsid returns raw JSON.
-const stats = (await rk.get("app.rocksky.stats.getStats", { did: ACTOR })) as Record<string, unknown>;
 console.log("\nget() escape hatch — stats keys:", Object.keys(stats));
 
 // Identity hash — identical across every Rocksky SDK.

@@ -39,11 +39,14 @@ print(f'\nmatch "Chaser" / Calibro 35 -> {mm["album"]} · {mm["duration"]}ms · 
 # An actor: profile, loved songs, and social graph.
 profile = av.profile(ACTOR)
 print(f"\nactor: {profile.handle or ACTOR}")
-print(f"  loved songs: {len(av.loved_songs(ACTOR, 3, 0))}")
+
+# Totals come from stats; loved_songs returns a page (here, a 3-item sample).
+stats = json.loads(av.get("app.rocksky.stats.getStats", {"did": ACTOR}))
+loved = av.loved_songs(ACTOR, 3, 0)
+print(f"  loved songs: {stats['lovedTracks']} (showing {len(loved)})")
 print(f"  follows: {len(av.follows(ACTOR, 100, None))} · followers: {len(av.followers(ACTOR, 100, None))}")
 
 # Universal escape hatch — any read query by nsid returns raw JSON (a string).
-stats = json.loads(av.get("app.rocksky.stats.getStats", {"did": ACTOR}))
 print("\nget() escape hatch — stats keys:", list(stats.keys()))
 
 # Identity hash — identical across every Rocksky SDK.

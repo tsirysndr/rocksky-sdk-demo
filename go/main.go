@@ -61,16 +61,19 @@ func main() {
 	// An actor: profile, loved songs, and social graph.
 	profile, _ := c.Profile(ctx, actor)
 	fmt.Printf("\nactor: %s\n", profile.Handle)
-	loved, _ := c.LovedSongs(ctx, actor, 3, 0)
-	follows, _ := c.Follows(ctx, actor, 100, "")
-	followers, _ := c.Followers(ctx, actor, 100, "")
-	fmt.Printf("  loved songs: %d\n", len(loved))
-	fmt.Printf("  follows: %d · followers: %d\n", len(follows), len(followers))
 
-	// Universal escape hatch — any read query by nsid returns raw JSON.
+	// Totals come from stats; LovedSongs returns a page (here, a 3-item sample).
 	raw, _ := c.Get(ctx, "app.rocksky.stats.getStats", map[string]any{"did": actor})
 	var stats map[string]any
 	_ = json.Unmarshal(raw, &stats)
+
+	loved, _ := c.LovedSongs(ctx, actor, 3, 0)
+	follows, _ := c.Follows(ctx, actor, 100, "")
+	followers, _ := c.Followers(ctx, actor, 100, "")
+	fmt.Printf("  loved songs: %v (showing %d)\n", stats["lovedTracks"], len(loved))
+	fmt.Printf("  follows: %d · followers: %d\n", len(follows), len(followers))
+
+	// Universal escape hatch — any read query by nsid returns raw JSON.
 	keys := make([]string, 0, len(stats))
 	for k := range stats {
 		keys = append(keys, k)
