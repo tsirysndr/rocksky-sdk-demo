@@ -51,6 +51,13 @@ func main() {
 		}
 	}
 
+	// Match a bare title + artist to full canonical metadata.
+	if mraw, err := c.MatchSong(ctx, "Chaser", "Calibro 35", "", ""); err == nil {
+		var mm map[string]any
+		_ = json.Unmarshal(mraw, &mm)
+		fmt.Printf("\nmatch \"Chaser\" / Calibro 35 -> %v · %vms · mbId %v\n", mm["album"], mm["duration"], mm["mbId"])
+	}
+
 	// An actor: profile, loved songs, and social graph.
 	profile, _ := c.Profile(ctx, actor)
 	fmt.Printf("\nactor: %s\n", profile.Handle)

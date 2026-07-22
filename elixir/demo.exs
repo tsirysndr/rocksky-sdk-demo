@@ -30,6 +30,10 @@ case albums do
     :ok
 end
 
+# Match a bare title + artist to full canonical metadata.
+{:ok, mm} = Rocksky.match_song("Chaser", "Calibro 35")
+IO.puts(~s(\nmatch "Chaser" / Calibro 35 -> #{mm["album"]} · #{mm["duration"]}ms · mbId #{mm["mbId"]}))
+
 # An actor: profile + social graph.
 {:ok, profile} = Rocksky.profile(actor)
 {:ok, %{"follows" => follows}} = Rocksky.get("app.rocksky.graph.getFollows", %{"actor" => actor, "limit" => 100})

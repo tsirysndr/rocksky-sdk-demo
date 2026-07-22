@@ -36,6 +36,11 @@ pub fn main() {
     )),
   )
 
+  // Match a bare title + artist to full canonical metadata.
+  io.println(
+    "match: " <> string.inspect(client.match_song("Chaser", "Calibro 35")),
+  )
+
   // Identity hash — identical across every Rocksky SDK.
   io.println(
     "song hash: " <> client.song_hash("Chaser", "Calibro 35", "Jazzploitation"),

@@ -32,6 +32,10 @@ if albums and albums[0].uri:
     for t in av.album_tracks(albums[0].uri):
         print(f"  {t.track_number or 0}. {t.title}")
 
+# Match a bare title + artist to full canonical metadata (a JSON string).
+mm = json.loads(av.match_song("Chaser", "Calibro 35", None, None))
+print(f'\nmatch "Chaser" / Calibro 35 -> {mm["album"]} · {mm["duration"]}ms · mbId {mm["mbId"]}')
+
 # An actor: profile, loved songs, and social graph.
 profile = av.profile(ACTOR)
 print(f"\nactor: {profile.handle or ACTOR}")

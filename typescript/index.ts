@@ -33,6 +33,10 @@ if (albums[0]?.uri) {
   }
 }
 
+// Match a bare title + artist to full canonical metadata (what match-scrobble uses).
+const mm = (await rk.matchSong("Chaser", "Calibro 35")) as Record<string, unknown>;
+console.log(`\nmatch "Chaser" / Calibro 35 -> ${mm.album} · ${mm.duration}ms · mbId ${mm.mbId}`);
+
 // An actor: profile, loved songs, and social graph.
 const profile = await rk.profile(ACTOR);
 console.log(`\nactor: ${profile.handle ?? ACTOR}`);

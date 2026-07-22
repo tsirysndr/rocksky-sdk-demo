@@ -28,6 +28,12 @@ main(_) ->
         _ -> ok
     end,
 
+    %% Match a bare title + artist to full canonical metadata.
+    {ok, MM} = rocksky:match_song(<<"Chaser">>, <<"Calibro 35">>),
+    io:format("~nmatch \"Chaser\" / Calibro 35 -> ~s · ~pms · mbId ~s~n",
+              [maps:get(<<"album">>, MM, <<"?">>), maps:get(<<"duration">>, MM, 0),
+               maps:get(<<"mbId">>, MM, <<"?">>)]),
+
     %% An actor: profile + social graph.
     {ok, Profile} = rocksky:profile(Actor),
     {ok, #{<<"follows">> := Follows}} =

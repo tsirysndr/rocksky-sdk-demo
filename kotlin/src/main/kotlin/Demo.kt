@@ -32,6 +32,9 @@ fun main() {
         av.albumTracks(uri).forEach { println("  ${it.trackNumber ?: 0u}. ${it.title}") }
     }
 
+    // Match a bare title + artist to full canonical metadata (a JSON string).
+    println("\nmatch \"Chaser\" / Calibro 35 -> ${av.matchSong("Chaser", "Calibro 35", null, null).take(80)}…")
+
     // An actor: profile, loved songs, and social graph.
     val profile = av.profile(ACTOR)
     println("\nactor: ${profile.handle ?: ACTOR}")

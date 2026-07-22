@@ -31,6 +31,10 @@ if (uri = albums.first && albums.first["uri"])
   end
 end
 
+# Match a bare title + artist to full canonical metadata.
+mm = Rocksky.match_song("Chaser", "Calibro 35")
+puts "\nmatch \"Chaser\" / Calibro 35 -> #{mm["album"]} · #{mm["duration"]}ms · mbId #{mm["mbId"]}"
+
 # An actor: profile, loved songs, and social graph — all via get / named reads.
 profile = Rocksky.profile(ACTOR)
 loved = Rocksky.get("app.rocksky.actor.getActorLovedSongs", { did: ACTOR, limit: 3 })["tracks"]

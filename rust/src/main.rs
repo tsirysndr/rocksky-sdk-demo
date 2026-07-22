@@ -38,6 +38,16 @@ async fn main() -> rocksky_sdk::Result<()> {
         }
     }
 
+    // Match a bare title + artist to full canonical metadata (what the
+    // match-scrobble path uses under the hood).
+    let m = av.match_song("Chaser", "Calibro 35", None, None).await?;
+    println!(
+        "\nmatch \"Chaser\" / Calibro 35 -> {} · {}ms · mbId {}",
+        m.get("album").and_then(|v| v.as_str()).unwrap_or("?"),
+        m.get("duration").and_then(|v| v.as_i64()).unwrap_or(0),
+        m.get("mbId").and_then(|v| v.as_str()).unwrap_or("?"),
+    );
+
     // An actor: profile, their loved songs, and their social graph.
     let profile = av.profile(ACTOR).await?;
     println!("\nactor: {}", profile.handle.as_deref().unwrap_or(ACTOR));

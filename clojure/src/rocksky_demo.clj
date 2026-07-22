@@ -29,6 +29,11 @@
       (doseq [t (get (rk/query "app.rocksky.album.getAlbumTracks" {:uri uri}) "tracks")]
         (println (format "  %s. %s" (get t "trackNumber") (get t "title"))))))
 
+  ;; Match a bare title + artist to full canonical metadata.
+  (let [mm (rk/match-song "Chaser" "Calibro 35")]
+    (println (format "\nmatch \"Chaser\" / Calibro 35 -> %s · %sms · mbId %s"
+                     (get mm "album") (get mm "duration") (get mm "mbId"))))
+
   ;; An actor: profile + follow graph.
   (let [profile (rk/profile actor)
         follows (get (rk/query "app.rocksky.graph.getFollows" {:actor actor :limit 100}) "follows")]
