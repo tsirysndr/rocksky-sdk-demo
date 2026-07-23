@@ -1,5 +1,5 @@
 source "https://rubygems.org"
 
-gem "rocksky", "~> 0.5.0"
+gem "rocksky", "~> 0.6.0"
 # fiddle (the C-ABI loader the native core uses) left Ruby's default gems in 4.0.
 gem "fiddle"
