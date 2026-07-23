@@ -1,8 +1,8 @@
 {"1.2.0",
-[{<<"rocksky_erl">>,{pkg,<<"rocksky_erl">>,<<"0.2.1">>},0}]}.
+[{<<"rocksky_erl">>,{pkg,<<"rocksky_erl">>,<<"0.3.0">>},0}]}.
 [
 {pkg_hash,[
- {<<"rocksky_erl">>, <<"EF8A15EBD6FFB66F996FFEF743F2D07B42E690771BB7E4A39CBFD809EBC8F55D">>}]},
+ {<<"rocksky_erl">>, <<"5A4A06A52C30EFC4FD7D2552D7144F7FB29AF22F362B78741168A3612AEAB79A">>}]},
 {pkg_hash_ext,[
- {<<"rocksky_erl">>, <<"C9EC000E84AC855B917F716FD984339F6E70D5C2FDFA5F3AD23BBD0D31ADCC81">>}]}
+ {<<"rocksky_erl">>, <<"66969FC6DF9F964931C236B92EE10C9FFE8B1E9D2ADD6DCC72C668180245FE24">>}]}
 ].

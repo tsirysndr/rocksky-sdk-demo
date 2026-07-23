@@ -8,10 +8,10 @@
 
 packages = [
   { name = "gleam_stdlib", version = "1.0.3", build_tools = ["gleam"], requirements = [], otp_app = "gleam_stdlib", source = "hex", outer_checksum = "1F543AFBA5D33DA493E6087F4E4C4F20D899411343512686C98A8ABB2963CF22" },
-  { name = "rocksky", version = "1.5.1", build_tools = ["gleam"], requirements = ["gleam_stdlib", "rocksky_erl"], otp_app = "rocksky", source = "hex", outer_checksum = "CDE69863040183A4E53706E26E6CCC658775FB8280D9CEA95C5BFE490C5DA1DF" },
-  { name = "rocksky_erl", version = "0.2.1", build_tools = ["rebar3"], requirements = [], otp_app = "rocksky_erl", source = "hex", outer_checksum = "C9EC000E84AC855B917F716FD984339F6E70D5C2FDFA5F3AD23BBD0D31ADCC81" },
+  { name = "rocksky", version = "1.6.0", build_tools = ["gleam"], requirements = ["gleam_stdlib", "rocksky_erl"], otp_app = "rocksky", source = "hex", outer_checksum = "7131B5547A682DA2F8CDA69FB49EC5329ACB90312B6D6863292922AB216C6E0F" },
+  { name = "rocksky_erl", version = "0.3.0", build_tools = ["rebar3"], requirements = [], otp_app = "rocksky_erl", source = "hex", outer_checksum = "66969FC6DF9F964931C236B92EE10C9FFE8B1E9D2ADD6DCC72C668180245FE24" },
 ]
 
 [requirements]
 gleam_stdlib = { version = ">= 0.44.0 and < 2.0.0" }
-rocksky = { version = ">= 1.5.1 and < 2.0.0" }
+rocksky = { version = ">= 1.6.0 and < 2.0.0" }
