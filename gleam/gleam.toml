@@ -4,4 +4,4 @@ target = "erlang"
 
 [dependencies]
 gleam_stdlib = ">= 0.44.0 and < 2.0.0"
-rocksky = ">= 1.6.0 and < 2.0.0"
+rocksky = ">= 1.7.0 and < 2.0.0"

@@ -2,4 +2,4 @@
 name = "rocksky-demo-py"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["rocksky>=0.6.0"]
+dependencies = ["rocksky>=0.7.0"]

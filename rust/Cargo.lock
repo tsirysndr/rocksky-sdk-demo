@@ -2745,9 +2745,9 @@ dependencies = [
 
 [[package]]
 name = "rocksky-sdk"
-version = "0.3.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "337f5ab841ce9814835cb3d560bf097a689b57fda4bd1569dd7b495b66103abd"
+checksum = "d68234bc022a42a5c0f205933026df8afde7e6c721832faa38dd361cf40085b9"
 dependencies = [
  "chrono",
  "futures",

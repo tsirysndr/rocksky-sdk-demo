@@ -4,11 +4,11 @@ requires-python = ">=3.10"
 
 [[package]]
 name = "rocksky"
-version = "0.6.0"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/08/4c/1b20f2429cebb4ef51ec4ee5e7aaef56498bc1404513accfb9ac8ffb252b/rocksky-0.6.0.tar.gz", hash = "sha256:dcb39a3469af856f6eb756300befc4bcf5959e7e0d7d00ca5294847b6da4688e", size = 68323, upload-time = "2026-07-23T07:22:13.115Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/99/1f/e30fc7a742e15a5a24a24c2fd45b7fb8b35217b989e100e47917fd5d71d7/rocksky-0.7.0.tar.gz", hash = "sha256:2afb48f4c106c0aa20e33186b9df2d1fc6fc34bde019c6aced8e44e387c54680", size = 68463, upload-time = "2026-07-24T09:12:11.437Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/fe/10b1366b99552690508bb8a42c22cdbedcc03d8891ec83aaede82e56096f/rocksky-0.6.0-py3-none-any.whl", hash = "sha256:1c8eb10ef9515192d08858a51b207525a8a74b78c98e1aab3546be3d4e410674", size = 28678, upload-time = "2026-07-23T07:22:11.132Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/a4/808c705cfd1623a3209d2cdfe8b5f58fb83f9968813da957ca40ae5cdd6c/rocksky-0.7.0-py3-none-any.whl", hash = "sha256:468f23de50db772d3d8385046ac6ec3eb8992ae1840e2f18b3a2d10ec8b6fe0f", size = 28682, upload-time = "2026-07-24T09:12:09.965Z" },
 ]
 
 [[package]]
@@ -20,4 +20,4 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "rocksky", specifier = ">=0.6.0" }]
+requires-dist = [{ name = "rocksky", specifier = ">=0.7.0" }]
