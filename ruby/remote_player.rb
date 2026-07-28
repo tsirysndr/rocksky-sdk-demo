@@ -37,8 +37,14 @@ player.set_queue(
 
 puts "player \"Demo Player\" connected — waiting for commands (Ctrl-C to stop)…"
 
-# Keep the process alive so the background thread can dispatch commands.
-trap("INT") { player.disconnect } # unblocks the sleep below
-sleep
+# Keep the process alive so the background thread can dispatch commands, until
+# Ctrl-C. Don't `trap("INT")` with a non-exiting handler — bare `sleep` resumes
+# after a trap, so the process would hang. Ruby's default SIGINT raises Interrupt
+# in the main thread; rescue it and tear down.
+begin
+  sleep
+rescue Interrupt
+  puts "\nstopping…"
+end
 player.disconnect
 player.close

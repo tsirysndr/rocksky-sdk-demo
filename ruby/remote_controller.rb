@@ -36,8 +36,13 @@ controller.listen # background thread dispatching incoming events
 
 puts "controller \"Demo Controller\" connected — watching for devices (Ctrl-C to stop)…"
 
-# Let events flow, then tear down.
-trap("INT") { controller.disconnect } # unblocks the sleep below
-sleep
+# Let events flow until Ctrl-C, then tear down. Don't `trap("INT")` with a
+# non-exiting handler — bare `sleep` resumes after a trap, so the process would
+# hang. Ruby's default SIGINT raises Interrupt in the main thread; rescue it.
+begin
+  sleep
+rescue Interrupt
+  puts "\nstopping…"
+end
 controller.disconnect
 controller.close
