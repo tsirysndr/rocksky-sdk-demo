@@ -2,7 +2,7 @@ module rocksky-demo-go
 
 go 1.26
 
-require github.com/tsirysndr/rocksky/sdk/go v0.0.0-20260724110807-1e5f8c72099a
+require github.com/tsirysndr/rocksky/sdk/go v0.0.0-20260728141843-b8f31c3eb3c4
 
 require (
 	github.com/beorn7/perks v1.0.1 // indirect

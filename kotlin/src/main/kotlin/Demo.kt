@@ -1,6 +1,8 @@
 // Rocksky Kotlin SDK demo — a tour of the AppView read queries (no auth).
 import app.rocksky.AppView
-import app.rocksky.DateInterval
+// The real enum, not the `app.rocksky.DateInterval` typealias: Kotlin can't
+// resolve a nested variant (`.LastDays`) through a typealias (KT-11968).
+import uniffi.rocksky_uniffi.DateInterval
 import app.rocksky.songHash
 
 // A sample actor with plenty of history.

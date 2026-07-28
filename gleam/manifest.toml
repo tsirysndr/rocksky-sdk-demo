@@ -7,11 +7,14 @@
 # You should check this file into your source control repository.
 
 packages = [
+  { name = "envoy", version = "1.2.0", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "envoy", source = "hex", outer_checksum = "9C6FBB6BFA02A52798BEEC5977A738CAD6E4A057F4B67FD0C8061AD2502C191A" },
+  { name = "gleam_json", version = "3.1.0", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "gleam_json", source = "hex", outer_checksum = "44FDAA8847BE8FC48CA7A1C089706BD54BADCC4C45B237A992EDDF9F2CDB2836" },
   { name = "gleam_stdlib", version = "1.0.3", build_tools = ["gleam"], requirements = [], otp_app = "gleam_stdlib", source = "hex", outer_checksum = "1F543AFBA5D33DA493E6087F4E4C4F20D899411343512686C98A8ABB2963CF22" },
-  { name = "rocksky", version = "1.7.0", build_tools = ["gleam"], requirements = ["gleam_stdlib", "rocksky_erl"], otp_app = "rocksky", source = "hex", outer_checksum = "0F4F9B25916CDC42D4EA5A33B3A1563CF3FC51F6CD05A88BFFB1BCBF06441DD5" },
-  { name = "rocksky_erl", version = "0.4.0", build_tools = ["rebar3"], requirements = [], otp_app = "rocksky_erl", source = "hex", outer_checksum = "FF2D849469D57E8A6126ABA44FB1723FB9581E4206B0FEB7195C77BBB29D4F95" },
+  { name = "rocksky", version = "1.9.0", build_tools = ["gleam"], requirements = ["gleam_json", "gleam_stdlib", "rocksky_erl"], otp_app = "rocksky", source = "hex", outer_checksum = "6C5EA9922487C84B558EE8E95952E5751ACBCDBFC5D69C62860AFEF407E09837" },
+  { name = "rocksky_erl", version = "0.6.0", build_tools = ["rebar3"], requirements = [], otp_app = "rocksky_erl", source = "hex", outer_checksum = "E9377A250AA1976BAE4755F69B52FDF35FD300F5E15ED6F26CFC6EF4043DAA93" },
 ]
 
 [requirements]
+envoy = { version = ">= 1.0.0 and < 2.0.0" }
 gleam_stdlib = { version = ">= 0.44.0 and < 2.0.0" }
-rocksky = { version = ">= 1.7.0 and < 2.0.0" }
+rocksky = { version = ">= 1.9.0 and < 2.0.0" }

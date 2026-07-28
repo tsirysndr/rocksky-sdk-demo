@@ -4,5 +4,5 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-rocksky-sdk = "0.6"
+rocksky-sdk = { version = "0.7", features = ["remote-player"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

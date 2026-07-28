@@ -1,5 +1,9 @@
 {:paths ["src"]
  :deps {org.clojure/clojure {:mvn/version "1.12.0"}
-        app.rocksky/sdk {:mvn/version "0.8.0-SNAPSHOT"}}
+        app.rocksky/sdk {:mvn/version "0.8.1-SNAPSHOT"}}
  :aliases {:run {:jvm-opts ["--enable-native-access=ALL-UNNAMED"]
-                 :main-opts ["-m" "rocksky-demo"]}}}
+                 :main-opts ["-m" "rocksky-demo"]}
+           :remote-player {:jvm-opts ["--enable-native-access=ALL-UNNAMED"]
+                           :main-opts ["-m" "rocksky-remote-player"]}
+           :remote-controller {:jvm-opts ["--enable-native-access=ALL-UNNAMED"]
+                               :main-opts ["-m" "rocksky-remote-controller"]}}}

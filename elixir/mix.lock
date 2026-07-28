@@ -1,4 +1,4 @@
 %{
-  "rocksky_erl": {:hex, :rocksky_erl, "0.5.0", "d1b070c729a4baa012825e1f5e67c26eb0017442c07bf635dac05459cb172335", [:rebar3], [], "hexpm", "aef48d0a4ca14229931ed1341d9b6cacbc77680a01fd285a28a9685cf4b3b582"},
-  "rocksky_ex": {:hex, :rocksky_ex, "0.8.0", "f8a187b74eab1dbc815472746a87a12d0c21cc955978bb92c186e9fbf087a028", [:mix], [{:rocksky_erl, "~> 0.5", [hex: :rocksky_erl, repo: "hexpm", optional: false]}], "hexpm", "1b7f1f40376ae83e873939d2dd25e2f25d20f9d62cc2c933fe73c8c8a800dcf8"},
+  "rocksky_erl": {:hex, :rocksky_erl, "0.6.0", "5f1324f5fa10c262faf43bc0a2287e6677200f73b82bf7a23f35549e6adccf4d", [:rebar3], [], "hexpm", "e9377a250aa1976bae4755f69b52fdf35fd300f5e15ed6f26cfc6ef4043daa93"},
+  "rocksky_ex": {:hex, :rocksky_ex, "0.9.0", "916252d02647ef89761b6b9ddba8767fb39308eba4af8fca2120edf4d37a528d", [:mix], [{:rocksky_erl, "~> 0.6", [hex: :rocksky_erl, repo: "hexpm", optional: false]}], "hexpm", "f5deb3f5320753e4ac410d28b6e227ab667fd09c5851e483d807af9c03112a42"},
 }

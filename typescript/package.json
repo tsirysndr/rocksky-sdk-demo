@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "bun run index.ts"
+    "start": "bun run index.ts",
+    "remote-player": "bun run remote-player.ts",
+    "remote-controller": "bun run remote-controller.ts"
   },
   "dependencies": {
-    "@rocksky/sdk": "^0.8.0"
+    "@rocksky/sdk": "^0.10.2"
   }
 }
